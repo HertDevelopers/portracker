@@ -418,3 +418,12 @@ portracker can be deployed across multiple availability zones for fault toleranc
 
 ### Cost
 Estimated 2.5x single-zone cost. Worth it for >99.95% uptime target.
+
+
+## Limitations
+Retrieval quality depends heavily on document quality and embedding models.
+Always verify critical facts manually.
+## Contributing
+Improvements to chunking, prompts and ranking logic are welcome.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
