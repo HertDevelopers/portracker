@@ -391,3 +391,30 @@ Contributions are welcome! Please feel free to open an issue to report a bug or 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/Mostafa-Wahied/portracker/blob/main/LICENSE)
+
+
+## Multi-Zone Deployment
+
+portracker can be deployed across multiple availability zones for fault tolerance.
+
+### Topology
+```
+  ┌─ Zone A ─┐    ┌─ Zone B ─┐    ┌─ Zone C ─┐
+  │ 3 replicas │    │ 3 replicas │    │ 3 replicas │
+  └─────┬─────┘    └─────┬─────┘    └─────┬─────┘
+        └────────────────┼────────────────┘
+                    Global LB
+```
+
+### Traffic Routing
+- Same-region requests stay in-region
+- Failover to nearest region on zone failure
+- Latency-based routing via DNS
+
+### Data Consistency
+- Single-leader replication
+- Regional followers replicate asynchronously
+- Stale reads accepted (eventual consistency)
+
+### Cost
+Estimated 2.5x single-zone cost. Worth it for >99.95% uptime target.
